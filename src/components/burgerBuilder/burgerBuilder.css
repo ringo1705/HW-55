@@ -1,0 +1,21 @@
+.burger-builder {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.burger-container {
+    width: 350px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ingredients-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

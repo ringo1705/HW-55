@@ -1,0 +1,35 @@
+.ingredient {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.ingredient button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.ingredient img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.ingredient button:first-child {
+    width: 180px;
+}
+
+.ingredient span {
+    font-size: 18px;
+}
+
+.ingredient button:hover {
+    background-color: #f0f0f0;
+}
