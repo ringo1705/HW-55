@@ -12,14 +12,13 @@ interface IngredientType {
     name: string,
     price: number,
     image: string,
-    id: string
 }
 
 const INGREDIENTS: IngredientType[] = [
-    {name: 'Patty', price: 100, image: pattyImage, id: crypto.randomUUID()},
-    {name: 'Cheese', price: 30, image: cheeseImage, id: crypto.randomUUID()},
-    {name: 'Lettuce', price: 15, image: lettuceImage, id: crypto.randomUUID()},
-    {name: 'Bacon', price: 60, image: baconImage, id: crypto.randomUUID()}
+    {name: 'Patty', price: 100, image: pattyImage},
+    {name: 'Cheese', price: 30, image: cheeseImage},
+    {name: 'Lettuce', price: 15, image: lettuceImage},
+    {name: 'Bacon', price: 60, image: baconImage}
 ];
 
 const BurgerBuilder = () => {
@@ -44,27 +43,55 @@ const BurgerBuilder = () => {
         }
     ]);
 
-return (
-    <div className="burger-builder">
-        <div className="ingredients-container">
-            <h2>Ingredients</h2>
-            {INGREDIENTS.map((ingredient) =>
-                <Ingredient
-                    key={ingredient.id}
-                    name={ingredient.name}
-                    image={ingredient.image}
-                    count={0}
-                />
-            )}
-        </div>
+    const increaseNumber = (name: string) => {
+        setIngredients(prev => prev.map(materials => {
+            return materials.name === name ? {
+                ...materials,
+                count: materials.count + 1
+            } : materials;
+        }));
+    }
 
-        <div className="burger-container">
-            <h2>Burger</h2>
-            <Burger/>
-            <Price/>
-        </div>
-    </div>
-);
+    const decreaseNumber = (name: string) => {
+        setIngredients(prev => prev.map(materials => {
+            return materials.name === name && materials.count > 0 ? {
+                ...materials,
+                count: materials.count - 1
+            } : materials;
+        }));
+    }
+
+        return (
+            <div className="burger-builder">
+                <div className="ingredients-container">
+                    <h2>Ingredients</h2>
+
+                    {INGREDIENTS.map((ingredient) => {
+
+                        const currentCount = ingredients.find(
+                            (item) => item.name === ingredient.name
+                        )?.count ?? 0;
+
+                        return (
+                            <Ingredient
+                                key={ingredient.name}
+                                name={ingredient.name}
+                                image={ingredient.image}
+                                count={currentCount}
+                                onIncreaseNumber={() => increaseNumber(ingredient.name)}
+                                onDecreaseNumber={() => decreaseNumber(ingredient.name)}
+                            />
+                        );
+                    })}
+                </div>
+
+                <div className="burger-container">
+                    <h2>Burger</h2>
+                    <Burger />
+                    <Price />
+                </div>
+            </div>
+        );
 }
 ;
 
