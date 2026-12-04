@@ -5,12 +5,13 @@ interface Props {
     image: string;
     name: string;
     count: number;
-    onIncreaseNumber: MouseEventHandler
+    onIncreaseNumber: MouseEventHandler;
+    onDecreaseNumber: MouseEventHandler;
 }
 
 
 const Ingredient = (props: Props) => {
-    const {name, image, count, onIncreaseNumber} = props;
+    const {name, image, count, onIncreaseNumber, onDecreaseNumber} = props;
 
     return (
         <div className="ingredient">
@@ -19,7 +20,7 @@ const Ingredient = (props: Props) => {
                 {name}
             </button>
             <span>x{count}</span>
-            <button>🗑️</button>
+            <button onClick={onDecreaseNumber}>🗑️</button>
         </div>
     );
 };

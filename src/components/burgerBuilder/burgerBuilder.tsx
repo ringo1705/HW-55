@@ -61,6 +61,18 @@ const BurgerBuilder = () => {
         }));
     }
 
+        const calculatePrice = () => {
+            return ingredients.reduce((acc, item) => {
+
+                const price = INGREDIENTS.find(
+                    (ingredient) => ingredient.name === item.name
+                )?.price ?? 0;
+
+                return acc + (price * item.count);
+
+            }, 30);
+        }
+
         return (
             <div className="burger-builder">
                 <div className="ingredients-container">
@@ -71,6 +83,7 @@ const BurgerBuilder = () => {
                         const currentCount = ingredients.find(
                             (item) => item.name === ingredient.name
                         )?.count ?? 0;
+
 
                         return (
                             <Ingredient
@@ -88,7 +101,7 @@ const BurgerBuilder = () => {
                 <div className="burger-container">
                     <h2>Burger</h2>
                     <Burger />
-                    <Price />
+                    <Price calculatePrice={calculatePrice}/>
                 </div>
             </div>
         );
