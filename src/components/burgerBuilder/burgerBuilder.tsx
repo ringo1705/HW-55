@@ -15,16 +15,16 @@ interface IngredientType {
 }
 
 const INGREDIENTS: IngredientType[] = [
-    {name: 'Patty', price: 100, image: pattyImage},
+    {name: 'Meat', price: 100, image: pattyImage},
     {name: 'Cheese', price: 30, image: cheeseImage},
-    {name: 'Lettuce', price: 15, image: lettuceImage},
+    {name: 'Salad', price: 15, image: lettuceImage},
     {name: 'Bacon', price: 60, image: baconImage}
 ];
 
 const BurgerBuilder = () => {
     const [ingredients, setIngredients] = useState([
         {
-            name: 'Patty',
+            name: 'Meat',
             count: 0
         },
         {
@@ -33,7 +33,7 @@ const BurgerBuilder = () => {
         }
         ,
         {
-            name: 'Lettuce',
+            name: 'Salad',
             count: 0
         }
         ,
@@ -100,8 +100,8 @@ const BurgerBuilder = () => {
 
                 <div className="burger-container">
                     <h2>Burger</h2>
-                    <Burger />
-                    <Price calculatePrice={calculatePrice}/>
+                    <Burger ingredients={ingredients}/>
+                    <Price calculatePrice={calculatePrice()}/>
                 </div>
             </div>
         );
